@@ -1,0 +1,13 @@
+<div class="plateau">
+  @for (ligne of this.etat().plateau; track $index; let l = $index) {
+        @for (piece of ligne; track $index; let c =$index){
+            <!-- plateau pour les cases clairs -->
+        <div class="case" [class.foncee]="(l + c) % 2" 
+        [class.selectionnee]="selection()?.ligne === l && selection()?.colonne === c"
+        (click)="decision(l, c)">
+            {{symbole(piece)}}
+            
+        </div>
+        }
+    }
+</div>

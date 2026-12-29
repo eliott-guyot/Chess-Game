@@ -17,8 +17,8 @@ export type Ligne = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export type Colonne = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export interface Case{
-    ligne:Ligne;
-    colonne: Colonne;
+    ligne:number;
+    colonne: number;
 }
 
 
@@ -118,7 +118,9 @@ export function jouer(etatDeLaPartie:EtatDeLaPartie, coup:Coup):EtatDeLaPartie{
     const etatDeLaPartieApresCoup:EtatDeLaPartie={plateau:plateau,
                                                 joueur:couleurJeu,
                                                 roquePossible:etatDeLaPartie.roquePossible,
-                                                priseEnPassant:null,
-                                                historique:historique};
+                                                priseEnPassant:null,historique:historique};
     return etatDeLaPartieApresCoup;   
+}
+export function memeCase(a: Case, b: Case): boolean {
+  return a.ligne === b.ligne && a.colonne === b.colonne;
 }
