@@ -18,5 +18,8 @@
 }
 .selectionnee{
     background-color:#cdd26a ;
-    
+
+}
+.possible{
+    box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.3);
 }
